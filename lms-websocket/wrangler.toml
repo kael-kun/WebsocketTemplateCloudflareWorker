@@ -1,0 +1,11 @@
+name = "toyotacarrental-websocket"
+compatibility_date = "2024-03-06"
+main = "src/index.ts" 
+[durable_objects]
+bindings = [
+  { name = "WEBSOCKET_CRS", class_name = "WebSocketDurableObject" }
+]
+
+[[migrations]]
+tag = "v1"
+new_classes = ["WebSocketDurableObject"]

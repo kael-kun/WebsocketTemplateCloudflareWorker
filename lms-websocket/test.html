@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>WebSocket Client</title>
+	</head>
+	<body>
+		<h2>WebSocket Connection</h2>
+		<p>Status: <span id="status">Connecting...</span></p>
+		<textarea id="messages" rows="10" cols="50" readonly></textarea><br />
+
+		<script>
+			const ws = new WebSocket(
+				'wss://toyotacarrental-websocket.toyota-mobilitysolutions.workers.dev/websocket?invoice_id=CRS-20250408-4709'
+			);
+			const statusEl = document.getElementById('status');
+			const messagesEl = document.getElementById('messages');
+			const messageInput = document.getElementById('messageInput');
+
+			ws.onopen = () => {
+				statusEl.textContent = 'Connected ✅';
+				console.log('WebSocket connected!');
+			};
+
+			ws.onmessage = (event) => {
+				console.log('Message received:', event.data);
+				messagesEl.value += event.data + '\n'; // Append message to textarea
+			};
+
+			ws.onclose = () => {
+				statusEl.textContent = 'Disconnected ❌';
+			};
+
+			function sendMessage() {
+				const message = messageInput.value;
+				if (message) {
+					ws.send(message);
+					messageInput.value = ''; // Clear input after sending
+				}
+			}
+		</script>
+	</body>
+</html>
